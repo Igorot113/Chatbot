@@ -1,0 +1,98 @@
+package main;
+
+import java.util.HashSet;
+import java.util.Scanner;
+
+public class Program {
+	public static void main(String[] args) {
+		System.out.println("Olá me chamo Ariana, como posso te ajudar hoje.");
+		Chat();
+	}
+
+	static void Chat() {
+		Scanner scanner = new Scanner(System.in);
+		boolean verif = true;
+		HashSet<String> palavras = new HashSet<String>();
+		palavras.add("boletim");
+		palavras.add("rematricula");
+		palavras.add("notas");
+		palavras.add("historico");
+		while (verif) {
+			boolean existePalavra = false;
+			System.out.print("Digite sua resposta: ");
+			String resposta = scanner.next();
+			String respostas2;
+			String resolucao = "Resolveu seu problema? y/n";
+			for (String palavra : palavras) {
+				if (!resposta.equals(palavra)) {
+					continue;
+				} else {
+					existePalavra = true;
+					break;
+				}
+			}
+			if (existePalavra) {
+				switch (resposta) {
+				case "boletim": {
+					Respostas("boletim");
+					respostas2 = scanner.next();
+					
+					break;
+				}
+				case "rematricula": {
+					Respostas("rematricula");
+					System.out.println(resolucao);
+					respostas2 = scanner.next();
+					if(respostas2.equals("y")) {
+						
+					}
+					break;
+				}
+				case "notas": {
+					Respostas("notas");
+					System.out.println(resolucao);
+					respostas2 = scanner.next();
+					break;
+				}
+				case "historico": {
+					Respostas("historico");
+					System.out.println(resolucao);
+					respostas2 = scanner.next();
+					break;
+				}
+				}
+			} else {
+				System.out.println("Não, entendi sua duvida");
+				continue;
+			}
+		}
+		scanner.close();
+	}
+
+	static void Respostas(String resposta) {
+		switch (resposta) {
+		case "boletim": {
+			System.out.println(
+					"Entendo para poder acessar o boletim de notas do aluno você pode acessar esse link e dentro dele precisa-se informar a matrícula e CPF do aluno.");
+			break;
+		}
+		case "rematricula": {
+			System.out.println("Como você deseja fazer a rematrícula ?\n1. Pelo site.\n2. Por aqui.");
+			break;
+		}
+		case "notas": {
+			System.out.println(
+					"Para você possa acessar as notas do aluno basta ir a esse link e logar com a matrícula e CPF do aluno e acessar a aba de notas");
+			break;
+		}
+		case "historico": {
+			System.out.println(
+					"Para poder fazer o download do historico do aluno basta entrar nesse link colocar os dados do aluno, clicar na aba dados do aluno e no canto superior direito tem um botao documento onde clicando nele você tem o link que ira baixar o historico do aluno");
+			break;
+		}
+		case "resultadoBom":{
+			System.out.println("Que otimo, fico feliz em poder ter ajudado! Posso auxiliar em algo mais?");
+		}
+		}
+	}
+}
